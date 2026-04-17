@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-image: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        form {
+            background-color: rgba(255, 255, 255, 0.9);
+            width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px black;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            var fname = document.getElementById("fname").value;
+            var lname = document.getElementById("lname").value;
+            var password = document.getElementById("password").value;
+            var email = document.getElementById("email").value;
+            var mobile = document.getElementById("mobile").value;
+            var address = document.getElementById("address").value;
+
+            var namePattern = /^[A-Za-z]+$/;
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var mobilePattern = /^[0-9]{10}$/;
+
+            if (!namePattern.test(fname) || fname.length < 6) {
+                alert("First Name must contain only alphabets and minimum 6 characters.");
+                return false;
+            }
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                return false;
+            }
+            if (!emailPattern.test(email)) {
+                alert("Invalid Email format.");
+                return false;
+            }
+            if (!mobilePattern.test(mobile)) {
+                alert("Mobile number must be exactly 10 digits.");
+                return false;
+            }
+            if (lname === "") {
+                alert("Last Name cannot be empty.");
+                return false;
+            }
+            if (address === "") {
+                alert("Address cannot be empty.");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+    <label>First Name</label>
+    <input type="text" id="fname">
+
+    <label>Last Name</label>
+    <input type="text" id="lname">
+
+    <label>Password</label>
+    <input type="password" id="password">
+
+    <label>Email</label>
+    <input type="text" id="email">
+
+    <label>Mobile Number</label>
+    <input type="text" id="mobile">
+
+    <label>Address</label>
+    <textarea id="address"></textarea>
+
+    <input type="submit" value="Register">
+</form>
+
+</body>
+</html>
